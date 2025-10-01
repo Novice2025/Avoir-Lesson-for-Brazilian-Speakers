@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Francês para Brasileiros: O Verbo AVOIR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            color: #1f2937;
+        }
+        .container {
+            max-width: 1200px;
+        }
+        .section-card {
+            background-color: #ffffff;
+            border-radius: 1.5rem; /* rounded-3xl */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 4, 0, 0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 8px solid #E91E63; /* Pink accent */
+        }
+        .pronunciation {
+            background-color: #fce4ec; /* Light pink background */
+            color: #880e4f; /* Dark pink text */
+            padding: 0.5rem 1rem;
+            border-radius: 0.75rem;
+            font-style: italic;
+            font-weight: 600;
+        }
+        .conjugation-table td {
+            padding: 0.5rem 1rem;
+        }
+        .conjugation-table tr:nth-child(even) {
+            background-color: #f3f4f6;
+        }
+        .interactive-card {
+            border: 2px dashed #E91E63;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            background-color: #fffde7;
+        }
+        .match-item {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .match-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .match-correct {
+            background-color: #d1fae5; /* Green */
+        }
+        .match-incorrect {
+            background-color: #fee2e2; /* Red */
+        }
+        .reveal-button {
+            transition: background-color 0.2s;
+        }
+        .reveal-button:hover {
+            opacity: 0.9;
+        }
+
+        /* NEW CSS FOR PRINTING/PDF */
+        .hide-on-print {
+            display: none !important;
+        }
+    </style>
+    <!-- Print Media Query for clean PDF output -->
+    <style>
+        @media print {
+            /* General Reset/Cleanup */
+            body {
+                background-color: #fff !important;
+                /* Use print-color-adjust: exact to keep background hints on cards */
+                -webkit-print-color-adjust: exact; 
+                print-color-adjust: exact;
+                color: #000 !important;
+                font-size: 10pt;
+            }
+            .container {
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
+            header {
+                text-align: left !important;
+            }
+            h1 { font-size: 24pt; color: #E91E63 !important; }
+            h2 { font-size: 18pt; color: #333 !important; }
+            
+            /* Section Styling */
+            .section-card {
+                box-shadow: none !important;
+                border-left: 1px solid #ccc !important;
+                padding: 1rem !important;
+                margin-bottom: 1rem;
+                page-break-inside: avoid; /* Keep content together */
+            }
+            
+            /* HIDE ALL INTERACTIVE ELEMENTS */
+            .hide-on-print, 
+            .interactive-card, 
+            #translation-quiz input, 
+            #vocabulary-grid input, 
+            #vocabulary-grid button, 
+            .reveal-button,
+            .match-item,
+            #source-words,
+            .match-correct, .match-incorrect,
+            footer {
+                display: none !important;
+            }
+
+            /* Display Scenario Answers (Hidden by JS on load, but required for PDF) */
+            /* This overrides the initial `hidden` class on the answer containers */
+            [id^="answer-container-"] {
+                display: block !important;
+                margin-top: 0.5rem;
+                padding: 0.5rem;
+                border: 1px solid #eee;
+                background-color: #f9f9f9 !important;
+            }
+            
+            /* Hide the correction message */
+            [id^="scenario-result-"], [id^="trans-result-"] {
+                display: none !important; 
+            }
+
+            /* Styling for the displayed answers (non-interactive parts) */
+            .pronunciation {
+                background-color: #fce4ec !important;
+                color: #880e4f !important;
+                display: block !important; /* Ensure pronunciation is visible */
+                font-size: 9pt;
+            }
+            .p-4.bg-yellow-100 {
+                background-color: #ffffdd !important;
+            }
+            .conjugation-table {
+                border: 1px solid #ddd;
+            }
+            .conjugation-table tr:nth-child(even) {
+                background-color: #f0f0f0 !important;
+            }
+            .conjugation-table thead tr {
+                background-color: #4b5563 !important;
+                color: #fff !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-10">
+            <h1 class="text-5xl font-extrabold text-[#E91E63] mb-2">AVOIR - O Verbo TER (em Francês)</h1>
+            <p class="text-xl text-gray-600">Um guia focado no falante de Português do Brasil.</p>
+            <button onclick="downloadPDF()" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-xl transition duration-200 hide-on-print">
+                ⬇️ Baixar como PDF (para imprimir)
+            </button>
+        </header>
+
+        <!-- AVOIR CONJUGATION -->
+        <div class="section-card">
+            <h2 class="text-3xl font-bold mb-4 text-[#E91E63]">1. Conjugação do Avoir (Presente)</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                    <p class="text-lg mb-2 font-semibold">Uso principal: posse de algo físico (Eu **tenho** uma casa).</p>
+                    <table class="w-full conjugation-table rounded-xl overflow-hidden">
+                        <thead>
+                            <tr class="bg-gray-800 text-white">
+                                <th class="text-left py-2 px-4">Francês</th>
+                                <th class="text-left py-2 px-4">Português</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>**J'ai**</td><td>Eu tenho</td></tr>
+                            <tr><td>**Tu as**</td><td>Tu tens (Você tem)</td></tr>
+                            <tr><td>**Il / Elle / On a**</td><td>Ele / Ela / A gente tem</td></tr>
+                            <tr><td>**Nous avons**</td><td>Nós temos</td></tr>
+                            <tr><td>**Vous avez**</td><td>Vós tendes (Vocês/O Sr./A Sra. têm)</td></tr>
+                            <tr><td>**Ils / Elles ont**</td><td>Eles / Elas têm</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="flex items-center justify-center">
+                    <!-- IMAGE REPLACED BY EMOJI -->
+                    <p class="text-9xl">📖</p>
+                </div>
+            </div>
+
+            <!-- QUESTION STRUCTURES (New Section) -->
+            <div class="mt-8 pt-6 border-t border-gray-200">
+                <h3 class="text-2xl font-bold mb-4 text-gray-700">Como Fazer Perguntas: O Medidor de Formalidade</h3>
+                <p class="mb-4">Em francês, a escolha da estrutura interrogativa depende do seu grau de familiaridade com a pessoa e do contexto (oral, escrito, profissional, casual):</p>
+                
+                <!-- Informal -->
+                <div class="p-3 bg-red-50 rounded-xl mb-3 border border-red-200">
+                    <p class="font-bold text-xl text-red-800">1. Informal: Conversa Rápida e Amigos (Entonação)</p>
+                    <p class="text-sm font-semibold mb-2 text-red-700">📌 **Contexto:** Fala casual com amigos, família, ou colegas próximos. É a forma mais comum e rápida do dia a dia.</p>
+                    <p class="mb-2">A ordem é a mesma de uma afirmação (Sujeito + Verbo + Objeto), mas a **entonação sobe no final** para indicar a pergunta:</p>
+                    <p class="font-mono bg-red-100 p-2 rounded-md inline-block text-red-900">
+                        **Tu as** faim? 
+                        <span class="text-gray-600"> (Você está com fome?)</span>
+                    </p>
+                    <p class="text-sm mt-1 mb-2 font-bold text-red-700">Pronúncia: <span class="text-gray-900 font-normal">Tüh áh fãn? (O 'ãn' é nasal, como em 'caminhão')</span></p>
+                    <p class="font-mono bg-red-100 p-2 rounded-md inline-block text-red-900 mt-1">
+                        **Il a** de l'argent?
+                        <span class="text-gray-600"> (Ele tem dinheiro?)</span>
+                    </p>
+                    <p class="text-sm mt-1 mb-2 font-bold text-red-700">Pronúncia: <span class="text-gray-900 font-normal">Il áh de lárxãn?</span></p>
+                    <p class="text-sm mt-3 text-red-700">⚠️ **Observação:** Em termos gramaticais, essa estrutura é considerada **incorreta** na escrita formal, mas é universalmente aceita na fala e na escrita de mensagens informais.</p>
+                </div>
+
+                <!-- Standard -->
+                <div class="p-3 bg-yellow-50 rounded-xl mb-3 border border-yellow-200">
+                    <p class="font-bold text-xl text-yellow-800">2. Padrão: A Opção Segura (Est-ce que...)</p>
+                    <p class="text-sm font-semibold mb-2 text-yellow-700">📌 **Contexto:** Situações neutras, com conhecidos, ou quando você quer ser claro e correto sem ser excessivamente formal. É sempre a opção "coringa".</p>
+                    <p class="mb-2">Adicione **"Est-ce que"** (ou **"Est-ce qu'"** antes de vogal) no início da frase, seguida pela ordem normal (Sujeito + Verbo + Objeto):</p>
+                    <p class="font-mono bg-yellow-100 p-2 rounded-md inline-block text-yellow-900">
+                        **Est-ce que** vous avez des enfants?
+                        <span class="text-gray-600"> (Vocês têm crianças?)</span>
+                    </p>
+                    <p class="text-sm mt-1 mb-2 font-bold text-yellow-700">Pronúncia: <span class="text-gray-900 font-normal">Éss-ke vuz avê dêz ãn-fãh?</span></p>
+                    <p class="font-mono bg-yellow-100 p-2 rounded-md inline-block text-yellow-900 mt-1">
+                        **Est-ce qu'**il a une idée?
+                        <span class="text-gray-600"> (Ele tem uma ideia?)</span>
+                    </p>
+                    <p class="text-sm mt-1 mb-2 font-bold text-yellow-700">Pronúncia: <span class="text-gray-900 font-normal">Éss-kíl ah ün idé?</span></p>
+                </div>
+                
+                <!-- Formal -->
+                <div class="p-3 bg-blue-50 rounded-xl border border-blue-200">
+                    <p class="font-bold text-xl text-blue-800">3. Formal: Respeito e Escrita Oficial (Inversão)</p>
+                    <p class="text-sm font-semibold mb-2 text-blue-700">📌 **Contexto:** Comunicação profissional, escrita formal (e-mails, documentos), ou ao dirigir-se a pessoas mais velhas ou de posição superior (O Sr./A Sra.).</p>
+                    <p class="mb-2">O verbo e o sujeito são **invertidos** e ligados por um hífen:</p>
+                    <p class="font-mono bg-blue-100 p-2 rounded-md inline-block text-blue-900">
+                        **Avez-vous** un passeport?
+                        <span class="text-gray-600"> (O(a) senhor(a) tem um passaporte?)</span>
+                    </p>
+                    <p class="text-sm mt-1 mb-2 font-bold text-blue-700">Pronúncia: <span class="text-gray-900 font-normal">Ávêh-vúz un pássport?</span></p>
+                    <p class="font-mono bg-blue-100 p-2 rounded-md inline-block text-blue-900 mt-1">
+                        **A-t-il** de l'expérience? <span class="text-gray-600"> (Ele tem experiência?)</span>
+                    </p>
+                    <p class="text-sm mt-1 mb-2 font-bold text-blue-700">Pronúncia: <span class="text-gray-900 font-normal">Á-tíl de l'éxpêriãss?</span></p>
+                    <p class="text-sm mt-3">*(Note: A letra **-t-** é adicionada entre o verbo e o sujeito para facilitar a pronúncia, caso o verbo (*a*) termine em vogal e seja seguido por *il* ou *elle*.)*</p>
+                </div>
+            </div>
+            <!-- END QUESTION STRUCTURES -->
+
+        </div>
+        
+        <!-- NEW SECTION: QUESTION STRUCTURES IN PRACTICE -->
+        <div class="section-card">
+            <h2 class="text-3xl font-bold mb-4 text-[#E91E63]">1.5. Estruturas de Perguntas na Prática: "Você tem uma maçã?"</h2>
+            <p class="text-lg mb-4">Veja como as três estruturas de pergunta se aplicam para a mesma frase ("Você tem uma maçã?"), além de uma variação comum para perguntar "O que é isso?".</p>
+
+            <!-- Est-ce que tu as une pomme? -->
+            <div class="p-3 bg-yellow-50 rounded-xl mb-3 border border-yellow-200">
+                <p class="font-bold text-xl text-yellow-800">1. Padrão / Neutra (Est-ce que)</p>
+                <p class="mb-2">A forma mais segura para qualquer situação. É gramaticalmente correta na fala e escrita.</p>
+                <p class="font-mono bg-yellow-100 p-2 rounded-md inline-block text-yellow-900">
+                    **Est-ce que tu as une pomme?** <span class="text-gray-600">(Você tem uma maçã?)</span>
+                </p>
+                <p class="text-sm mt-1 font-bold text-yellow-700">Pronúncia: <span class="text-gray-900 font-normal">Éss-ke tüh áh ün póm?</span></p>
+            </div>
+
+            <!-- Tu as une pomme? -->
+            <div class="p-3 bg-red-50 rounded-xl mb-3 border border-red-200">
+                <p class="font-bold text-xl text-red-800">2. Informal / Conversa (Entonação)</p>
+                <p class="mb-2">Usada no dia a dia, principalmente na fala. É a mais simples e direta.</p>
+                <p class="font-mono bg-red-100 p-2 rounded-md inline-block text-red-900">
+                    **Tu as une pomme?** <span class="text-gray-600">(Você tem uma maçã?)</span>
+                </p>
+                <p class="text-sm mt-1 font-bold text-red-700">Pronúncia: <span class="text-gray-900 font-normal">Tüh áh ün póm?</span></p>
+            </div>
+
+            <!-- As-tu une pomme? -->
+            <div class="p-3 bg-blue-50 rounded-xl mb-3 border border-blue-200">
+                <p class="font-bold text-xl text-blue-800">3. Formal / Educada (Inversão)</p>
+                <p class="mb-2">Usada em contextos formais, na escrita, ou com *vous*. O verbo (**As**) vem antes do sujeito (**tu**).</p>
+                <p class="font-mono bg-blue-100 p-2 rounded-md inline-block text-blue-900">
+                    **As-tu une pomme?** <span class="text-gray-600">(Você tem uma maçã?)</span>
+                </p>
+                <p class="text-sm mt-1 font-bold text-blue-700">Pronúncia: <span class="text-gray-900 font-normal">Ás-tüh ün póm?</span></p>
+            </div>
+            
+            <!-- C'est quoi? -->
+            <div class="p-3 bg-purple-50 rounded-xl border border-purple-200">
+                <h4 class="font-bold text-xl text-purple-800">Pergunta Coringa: C'est quoi? (O que é isso?)</h4>
+                <p class="mb-2">Usada constantemente na fala para perguntar "O que é isso?". É **informal** e direta.</p>
+                <p class="font-mono bg-purple-100 p-2 rounded-md inline-block text-purple-900">
+                    **C'est quoi?** <span class="text-gray-600">(O que é?)</span>
+                </p>
+                <p class="text-sm mt-1 font-bold text-purple-700">Pronúncia: <span class="text-gray-900 font-normal">Séh kuá?</span></p>
+                <p class="text-sm mt-2">A forma **padrão/formal** para a mesma pergunta seria: <span class="font-mono font-semibold">Qu'est-ce que c'est?</span> <span class="text-gray-900 font-normal">(Pronúncia: Késs-ke séh?)</span></p>
+            </div>
+
+        </div>
+        <!-- END NEW SECTION -->
+
+        <!-- VOCABULARY AND SENTENCES -->
+        <div class="section-card">
+            <h2 class="text-3xl font-bold mb-6 text-[#E91E63]">2. Exemplos Com Cenários e Expressões (Total: 43)</h2>
+            <p class="mb-4 text-gray-700 hide-on-print">Tente traduzir a frase do cenário/pergunta para o Francês antes de verificar a resposta.</p>
+            <p class="mb-4 text-gray-700 hidden-on-web">Todas as respostas estão expostas para referência no PDF.</p>
+
+            <div id="vocabulary-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Data will be loaded here -->
+            </div>
+        </div>
+
+        <!-- PARTITIVE ARTICLE EXPLANATION -->
+        <div class="section-card">
+            <h2 class="text-3xl font-bold mb-4 text-[#E91E63]">3. O Artigo Partitivo (DU, DE LA, DES)</h2>
+            <p class="text-lg mb-4">Este é um artigo que **muitas vezes não tem tradução direta** para o Português do Brasil, mas é obrigatório em Francês para indicar uma **quantidade não especificada** (um pouco de, alguns, algo de):</p>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="p-4 bg-yellow-100 rounded-xl">
+                    <p class="text-xl font-bold text-yellow-800">J'ai <span class="text-[#E91E63]">DU</span> boulot. 👷</p>
+                    <p class="mb-2">**Tradução:** Eu tenho trabalho / Eu tenho coisas para fazer.</p>
+                    <p class="mb-4">**Explicação:** <span class="font-bold">DU</span> é usado para substantivos incontáveis masculinos (ex: *boulot* - trabalho).</p>
+                    <p class="pronunciation">Pronúncia (BR): Xêh dú bulô. (O 'r' é suave, quase como um 'h')</p>
+                </div>
+                <div class="p-4 bg-yellow-100 rounded-xl">
+                    <p class="text-xl font-bold text-yellow-800">J'ai <span class="text-[#E91E63]">DES</span> frites. 🍟</p>
+                    <p class="mb-2">**Tradução:** Eu tenho batatas fritas.</p>
+                    <p class="mb-4">**Explicação:** <span class="font-bold">DES</span> é usado para substantivos no plural.</p>
+                    <p class="pronunciation">Pronúncia (BR): Xêh dê frít. (O 'r' é suave)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTERACTIVE EXERCISES -->
+        <div class="section-card interactive-card hide-on-print">
+            <h2 class="text-3xl font-bold mb-6 text-[#E91E63]">4. Exercícios Interativos</h2>
+
+            <!-- Translation Exercise -->
+            <div class="interactive-card mb-8">
+                <h3 class="text-2xl font-bold mb-4 text-gray-700">A. Tradução (Português &rarr; Francês)</h3>
+                <p class="mb-4">Traduza as frases e verifique a resposta. Lembre-se de usar **J'ai, Tu as, Il a, etc.** e os artigos corretos (**un / une / des / du**).</p>
+
+                <div id="translation-quiz">
+                    <!-- Questions will be dynamically added here -->
+                </div>
+                <!-- Removed global check button for individual checks -->
+            </div>
+
+            <!-- Matching Exercise -->
+            <div class="interactive-card">
+                <h3 class="text-2xl font-bold mb-4 text-gray-700">B. Exercício de Gênero (Un ou Une?)</h3>
+                <p class="mb-4">Arraste e solte o substantivo para o artigo correto (**Un** - Masculino, **Une** - Feminino).</p>
+
+                <div class="grid col-2 gap-4">
+                    <div id="target-un" class="p-4 bg-blue-100 rounded-lg h-64 border-2 border-blue-400">
+                        <h4 class="font-extrabold text-blue-800 text-xl mb-3">UN (Masculino)</h4>
+                    </div>
+                    <div id="target-une" class="p-4 bg-red-100 rounded-lg h-64 border-2 border-red-400">
+                        <h4 class="font-extrabold text-red-800 text-xl mb-3">UNE (Feminino)</h4>
+                    </div>
+                </div>
+                
+                <div id="source-words" class="mt-6 flex flex-wrap gap-3 p-4 bg-gray-100 rounded-lg justify-center">
+                    <p class="w-full text-center font-semibold mb-2 text-gray-600">Arraste os substantivos abaixo:</p>
+                    <!-- Words will be dynamically added here -->
+                </div>
+
+                <div class="flex justify-between mt-4">
+                    <button onclick="checkMatching()" class="bg-[#E91E63] hover:bg-pink-700 text-white font-bold py-2 px-4 rounded-xl transition duration-200">
+                        Verificar Gênero
+                    </button>
+                    <button onclick="resetMatching()" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-xl transition duration-200">
+                        Reiniciar
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="text-center mt-10 text-gray-500 text-sm">
+            <p>&copy; Lesson on AVOIR | Francês para Brasileiros</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // PDF Download Function
+        function downloadPDF() {
+            // This triggers the browser's print dialog, which allows saving as PDF.
+            window.print();
+        }
+
+        // Helper to clean text for flexible comparison (remove punctuation, normalize accents, lowercase)
+        const cleanInput = (str) => {
+            str = str.trim().toLowerCase();
+            str = str.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"");
+            // Normalize accents (e.g., 'é' becomes 'e') for easier testing
+            str = str.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); 
+            return str.replace(/\s+/g, ' '); // Normalize internal spaces
+        };
+
+        const vocabData = [
+            // SCENARIO-BASED LEARNING (Updated with mixed subjects)
+            { scenario: "Você acaba de adotar um Golden Retriever. Como você diz 'Você tem um cachorro' em Francês?", emoji: "🐕", answer: { fr: "Tu as un chien.", pt: "Você tem um cachorro.", pronunciation: "Tüh áh un xi-ãn (ãn nasal, 'r' suave)", noun: "chien", gender: "un" } },
+            { scenario: "Você e seu grupo acabaram de se mudar. Como dizem 'Nós temos uma casa'?", emoji: "🏠", answer: { fr: "Nous avons une maison.", pt: "Nós temos uma casa.", pronunciation: "Núz avõn ün méz-õn (os dois 'on' são nasais)", noun: "maison", gender: "une" } },
+            { scenario: "Paul pega uma fruta. Como diz 'Paul tem uma maçã'?", emoji: "🍎", answer: { fr: "Paul a une pomme.", pt: "Paul tem uma maçã.", pronunciation: "Pól áh ün póm", noun: "pomme", gender: "une" } },
+            { scenario: "Marie e Ana ganharam um carro. Como diz 'Marie e Ana têm um carro'?", emoji: "🚗", answer: { fr: "Marie et Ana ont une voiture.", pt: "Marie e Ana têm um carro.", pronunciation: "Marí é Ana õn ün vuatür ('ü' fechado, 'r' suave)", noun: "voiture", gender: "une" } },
+            { scenario: "Você e seus colegas trabalham. Como diz 'A gente tem um emprego'?", emoji: "💼", answer: { fr: "On a un boulot.", pt: "A gente tem um emprego.", pronunciation: "Õn áh un bulô ('õn' nasal)", noun: "boulot", gender: "un" } },
+            { scenario: "Perguntando a um grupo: Como diz 'Vocês têm uma empresa'?", emoji: "🏢", answer: { fr: "Vous avez une boîte.", pt: "Vocês têm uma empresa.", pronunciation: "Vuz ávêh ün buát", noun: "boîte", gender: "une" } },
+            { scenario: "Falando dos vizinhos: 'Os vizinhos têm crianças.'", emoji: "👨‍👩‍👧‍👦", answer: { fr: "Les voisins ont des enfants.", pt: "Os vizinhos têm crianças.", pronunciation: "Lê vuazãn ôn dêz ãn-fãn (2 'ãn' nasais)", noun: "enfants", gender: "des" } },
+            { scenario: "Claire está cuidando das flores. Como diz 'Claire tem um jardim'?", emoji: "🌳", answer: { fr: "Claire a un jardin.", pt: "Claire tem um jardim.", pronunciation: "Klêr áh un xardãn ('ãn' nasal, 'r' suave)", noun: "jardin", gender: "un" } },
+            { scenario: "Seu amigo está com o estômago roncando. Como diz 'Você está com fome'?", emoji: "🍔", answer: { fr: "Tu as faim.", pt: "Você está com fome.", pronunciation: "Tüh áh fãn ('ãn' nasal)", noun: "faim", gender: "de la" } },
+            { scenario: "Depois de correr, como você pergunta: 'Você está com sede?'", emoji: "💧", answer: { fr: "Tu as soif.", pt: "Você está com sede.", pronunciation: "Tüh áh suáf", noun: "soif", gender: "de la" } },
+            { scenario: "Jean está na praia. Como diz: 'Jean está com calor?'", emoji: "🥵", answer: { fr: "Jean a chaud.", pt: "Jean está com calor.", pronunciation: "Xãn áh xôh (o 'r' é suave ou omitido)", noun: "chaud", gender: "du" } },
+            { scenario: "Sophie está na neve. Como diz: 'Sophie está com frio?'", emoji: "🥶", answer: { fr: "Sophie a froid.", pt: "Sophie está com frio.", pronunciation: "Sofí áh fruá ('r' suave)", noun: "froid", gender: "du" } },
+            { scenario: "Você e seus amigos vão dormir. Como diz: 'Meus amigos e eu estamos com sono?'", emoji: "😴", answer: { fr: "Mes amis et moi avons sommeil.", pt: "Meus amigos e eu estamos com sono.", pronunciation: "Mêz amí é muá avôn somêi", noun: "sommeil", gender: "du" } },
+            { scenario: "Como você diz a um grupo: 'Vocês têm 30 anos?'", emoji: "🎂", answer: { fr: "Vous avez 30 ans.", pt: "Vocês têm 30 anos.", pronunciation: "Vuz ávêh trãntãn (os 'ãn' são nasais)", noun: "ans", gender: "des" } },
+            { scenario: "Os cães fugiram. Como diz: 'Os cães estão com medo?'", emoji: "😱", answer: { fr: "Les chiens ont peur.", pt: "Os cães estão com medo.", pronunciation: "Lê xi-ãn ôn peúr (peur com 'eu' fechado)", noun: "peur", gender: "de la" } },
+            { scenario: "Mesmo que seja 'Eu tenho', vamos praticar o caso comum: 'Eu tenho sorte.'", emoji: "🍀", answer: { fr: "J'ai de la chance.", pt: "Eu tenho sorte.", pronunciation: "Xêh de lá xãss ('ãss' nasal)", noun: "chance", gender: "de la" } },
+            { scenario: "Sua mãe está com enxaqueca. Como diz: 'Mamãe está com dor de cabeça?'", emoji: "🤕", answer: { fr: "Maman a mal à la tête.", pt: "Mamãe está com dor de cabeça.", pronunciation: "Mamãn áh mál ah lá tét ('ãn' nasal)", noun: "mal", gender: "du" } },
+            { scenario: "O chefe fez o cálculo certo. Como diz: 'O patrão tem razão.'", emoji: "✅", answer: { fr: "Le patron a raison.", pt: "O patrão tem razão.", pronunciation: "Le patró áh rézõn ('õn' nasal, 'r' suave)", noun: "raison", gender: "de la" } },
+            { scenario: "Você sabe que a turma errou. Como diz: 'Nós estamos errados.'", emoji: "❌", answer: { fr: "Nous avons tort.", pt: "Nós estamos errados.", pronunciation: "Núz avôn tor ('r' suave)", noun: "tort", gender: "du" } },
+            { scenario: "Você pergunta ao grupo: 'Vocês precisam de água?'", emoji: "🆘", answer: { fr: "Vous avez besoin d'eau.", pt: "Vocês precisam de água.", pronunciation: "Vuz ávêh bezuãn dó ('ãn' nasal)", noun: "besoin", gender: "du" } },
+            { scenario: "Como você diz: 'Elas têm problemas.'", emoji: "🤯", answer: { fr: "Elles ont des problèmes.", pt: "Elas têm problemas.", pronunciation: "Éllz õn dê problém ('õn' nasal)", noun: "problèmes", gender: "des" } },
+            { scenario: "Os estudantes têm capital. Como diz: 'Os estudantes têm dinheiro.'", emoji: "💰", answer: { fr: "Les étudiants ont de l'argent.", pt: "Os estudantes têm dinheiro.", pronunciation: "Lêz étüdiãn õn de lárxãn ('ü', 'ãn' nasal, 'r' suave)", noun: "argent", gender: "de l'" } },
+            { scenario: "Perguntando a um amigo: 'Você está com vontade de viajar?'", emoji: "✈️", answer: { fr: "Tu as envie de voyager.", pt: "Você está com vontade de viajar.", pronunciation: "Tüh áh ãví de vuaiáxê ('ã' nasal)", noun: "envie", gender: "de l'" } },
+            { scenario: "Marc está esperando. Como diz: 'Marc tem um compromisso.'", emoji: "🗓️", answer: { fr: "Marc a un rendez-vous.", pt: "Marc tem um compromisso.", pronunciation: "Márk áh un rõndê-vú ('õn' nasal)", noun: "rendez-vous", gender: "un" } },
+            { scenario: "Sua irmã deu uma sugestão ótima. Como diz: 'Sua irmã tem uma boa ideia.'", emoji: "💡", answer: { fr: "Ta soeur a une bonne idée.", pt: "Sua irmã tem uma boa ideia.", pronunciation: "Táh seúr áh ün bón idé ('eú' fechado)", noun: "idée", gender: "une" } },
+            { scenario: "O seu grupo se veste bem. Como diz: 'Nós temos um estilo.'", emoji: "✨", answer: { fr: "Nous avons un style.", pt: "Nós temos um estilo.", pronunciation: "Núz avôn un stíl ('õn' nasal)", noun: "style", gender: "un" } },
+            { scenario: "O que o grupo faz nos fins de semana? Como pergunta: 'Vocês têm tempo livre?'", emoji: "⏳", answer: { fr: "Vous avez du temps libre.", pt: "Vocês têm tempo livre.", pronunciation: "Vuz ávêh dú tãn líbr ('ãn' nasal, 'r' suave)", noun: "temps", gender: "du" } },
+            { scenario: "Falando dos seus vizinhos: 'Eles têm amigos aqui.'", emoji: "🫂", answer: { fr: "Ils ont des amis ici.", pt: "Eles têm amigos aqui.", pronunciation: "Ílz ôn dêz amí icí ('õn' nasal)", noun: "amis", gender: "des" } },
+            { scenario: "Como você diz: 'Elas têm uma paixão.'", emoji: "❤️‍🔥", answer: { fr: "Elles ont une passion.", pt: "Elas têm uma paixão.", pronunciation: "Éllz õn ün pássiõn ('õn' nasal)", noun: "passion", gender: "une" } },
+            { scenario: "Perguntando ao amigo: 'Você tem um passaporte?'", emoji: "🛂", answer: { fr: "Tu as un passeport.", pt: "Você tem um passaporte.", pronunciation: "Tüh áh un pássport ('r' suave)", noun: "passeport", gender: "un" } },
+            { scenario: "Como você diz ao seu colega: 'Nós temos novidades.'", emoji: "📰", answer: { fr: "Nous avons des nouvelles.", pt: "Nós temos novidades.", pronunciation: "Núz avôn dê nuvél ('õn' nasal)", noun: "nouvelles", gender: "des" } },
+            { scenario: "Sua avó adora motos. Como diz: 'A avó dele/a tem uma moto.'", emoji: "🏍️", answer: { fr: "Sa grand-mère a une moto.", pt: "A avó dele/a tem uma moto.", pronunciation: "Sáh grãn-mér áh ün mótô ('ãn' nasal, 'r' suave)", noun: "moto", gender: "une" } },
+            { scenario: "Você nota que eles estão com óculos. Como diz: 'Vocês têm óculos.'", emoji: "👓", answer: { fr: "Vous avez des lunettes.", pt: "Vocês têm óculos.", pronunciation: "Vuz ávêh dê lunét ('u' fechado)", noun: "lunettes", gender: "des" } },
+            { scenario: "Como você diz: 'Eles têm energia.'", emoji: "⚡", answer: { fr: "Ils ont de l'énergie.", pt: "Eles têm energia.", pronunciation: "Ílz õn de lénérxí ('õn' nasal, 'r' suave)", noun: "énergie", gender: "de l'" } },
+            { scenario: "Como você diz: 'Nós temos o direito.'", emoji: "⚖️", answer: { fr: "Nous avons le droit.", pt: "Nós temos o direito.", pronunciation: "Núz avôn le druá ('õn' nasal)", noun: "droit", gender: "le" } },
+            { scenario: "A equipe de trabalho tem um bom mestre. Como diz: 'A equipe tem um bom professor.'", emoji: "🧑‍🏫", answer: { fr: "L'équipe a un bon prof.", pt: "A equipe tem um bom professor.", pronunciation: "Léquip áh un bõn próf ('õn' nasal, 'r' suave)", noun: "prof", gender: "un" } },
+            { scenario: "Você pergunta ao amigo: 'Você tem um sonho?'", emoji: "💭", answer: { fr: "Tu as un rêve.", pt: "Você tem um sonho.", pronunciation: "Tüh áh un rêv ('r' suave)", noun: "rêve", gender: "un" } },
+            { scenario: "Como você diz (mantendo o 'Eu'): 'Eu tenho uma bolsa.'", emoji: "👜", answer: { fr: "J'ai un sac à main.", pt: "Eu tenho uma bolsa.", pronunciation: "Xêh un sák ah mãn ('ãn' nasal)", noun: "sac", gender: "un" } },
+            { scenario: "Pierre apresenta a família. Como diz: 'Pierre tem um filho.'", emoji: "👦", answer: { fr: "Pierre a un fils.", pt: "Pierre tem um filho.", pronunciation: "Piér áh un físs ('r' suave)", noun: "fils", gender: "un" } },
+            { scenario: "Você e seus colegas chegam à escola. Como diz: 'Vocês têm uma mochila.'", emoji: "🎒", answer: { fr: "Vous avez un sac.", pt: "Vocês têm uma mochila.", pronunciation: "Vuz ávêh un sáck", noun: "sac", gender: "un" } },
+            { scenario: "Léa e Zoé têm um pet. Como diz: 'Léa e Zoé têm um gato.'", emoji: "🐈", answer: { fr: "Léa et Zoé ont un chat.", pt: "Léa e Zoé têm um gato.", pronunciation: "Léah é Zoé õn un xá ('õn' nasal)", noun: "chat", gender: "un" } },
+            { scenario: "Como você diz: 'Nós temos uma cama.'", emoji: "🛏️", answer: { fr: "Nous avons un lit.", pt: "Nós temos uma cama.", pronunciation: "Núz avôn un lí ('õn' nasal)", noun: "lit", gender: "un" } },
+            { scenario: "Como você diz: 'Ela tem um quarto.'", emoji: "🚪", answer: { fr: "Elle a une chambre.", pt: "Ela tem um quarto.", pronunciation: "Éll áh ün xãmbr ('ã' nasal, 'r' suave)", noun: "chambre", gender: "une" } },
+        ];
+
+        const translationData = [
+            // Translation questions (also updated with mixed subjects)
+            { pt: "Ele tem uma maçã.", fr: "Il a une pomme", hint: "Lembre-se do artigo feminino 'une'. Pronúncia: Il áh ün póm." },
+            { pt: "Eu tenho um cachorro.", fr: "J'ai un chien", hint: "Preste atenção na conjugação de 'Eu'. Pronúncia: Xêh un xi-ãn." },
+            { pt: "Elas têm um carro.", fr: "Elles ont une voiture", hint: "Use a conjugação de 'Elas'. Pronúncia: Éllz õn ün vuatür." },
+            { pt: "Nós temos um gato.", fr: "Nous avons un chat", hint: "Use a conjugação de 'Nós'. Pronúncia: Núz avôn un xá." },
+            { pt: "Ele tem um jardim.", fr: "Il a un jardin", hint: "Gênero de 'jardim' é masculino (un). Pronúncia: Il áh un xardãn." },
+            { pt: "Você (singular) está com fome.", fr: "Tu as faim", hint: "Fome é uma 'expressão com AVOIR' (Tu as). Pronúncia: Tüh áh fãn." },
+            { pt: "Eles estão com sono.", fr: "Ils ont sommeil", hint: "Sono é uma 'expressão com AVOIR'. Pronúncia: Ílz õn somêi." },
+            { pt: "Ela está com medo.", fr: "Elle a peur", hint: "Medo é uma 'expressão com AVOIR'. Pronúncia: Éll áh peúr." },
+            { pt: "Nós temos razão.", fr: "Nous avons raison", hint: "Razão é 'de la raison', mas na expressão se usa direto. Pronúncia: Núz avôn rézõn." },
+            { pt: "Eles estão com dor de cabeça.", fr: "Ils ont mal à la tête", hint: "Dor de cabeça usa a estrutura 'mal à la'. Pronúncia: Ílz õn mál ah lá tét." },
+        ];
+
+        const matchingWords = [
+            // Words for the drag-and-drop exercise
+            { word: "chien", correctTarget: "un" },
+            { word: "maison", correctTarget: "une" },
+            { word: "pomme", correctTarget: "une" },
+            { word: "voiture", correctTarget: "une" },
+            { word: "boulot", correctTarget: "un" },
+            { word: "boîte", correctTarget: "une" },
+            { word: "lit", correctTarget: "un" },
+            { word: "chambre", correctTarget: "une" },
+            { word: "sac", correctTarget: "un" },
+            { word: "jardin", correctTarget: "un" },
+            { word: "portable", correctTarget: "un" }, 
+            { word: "idéia", correctTarget: "une" },     
+            { word: "passion", correctTarget: "une" },  
+            { word: "passeport", correctTarget: "un" }, 
+            { word: "moto", correctTarget: "une" },     
+            { word: "rêve", correctTarget: "un" },      
+        ];
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderVocabulary();
+            renderTranslationQuiz();
+            renderMatchingQuiz();
+        });
+
+        // --- Vocabulary Section (Updated for Scenarios) ---
+        function renderVocabulary() {
+            const grid = document.getElementById('vocabulary-grid');
+            grid.innerHTML = ''; // Clear existing content
+
+            vocabData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'bg-white p-4 rounded-xl shadow-md border-t-4 border-pink-400';
+                
+                // Scenario-based card structure
+                card.innerHTML = `
+                    <div class="text-center mb-3">
+                        <p class="text-5xl mb-2">${item.emoji}</p>
+                        <p class="text-lg font-semibold text-gray-800">CENÁRIO ${index + 1}:</p>
+                        <p class="text-xl font-bold text-[#E91E63] mt-1 mb-3">${item.scenario}</p>
+                    </div>
+                    
+                    <!-- Interactive Input Section (Hidden in PDF) -->
+                    <input type="text" id="scenario-input-${index}"
+                        class="mt-2 w-full p-2 border border-gray-300 rounded-lg focus:border-[#E91E63] focus:ring focus:ring-pink-200 hide-on-print"
+                        placeholder="Escreva a tradução em Francês aqui...">
+                    
+                    <p id="scenario-result-${index}" class="mt-2 text-sm font-medium h-5"></p>
+
+                    <button onclick="checkScenarioAnswer(${index})" class="reveal-button mt-4 w-full bg-[#E91E63] text-white font-bold py-2 px-4 rounded-lg hover:bg-pink-700 transition duration-200 hide-on-print">
+                        Verificar Resposta
+                    </button>
+
+                    <!-- Hidden Answer Section, revealed after checking (but visible in PDF due to @media print) -->
+                    <div id="answer-container-${index}" class="hidden mt-4 p-3 bg-gray-50 rounded-lg">
+                        <p class="text-2xl font-bold text-gray-800">${item.answer.fr}</p>
+                        <p class="text-lg font-semibold text-[#E91E63] mt-2">Tradução (PT):</p>
+                        <p class="text-gray-600">${item.answer.pt}</p>
+                        <p class="text-lg font-semibold text-gray-800 mt-2">Pronúncia (BR):</p>
+                        <div class="pronunciation text-sm mt-1">${item.answer.pronunciation}</div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function checkScenarioAnswer(index) {
+            const input = document.getElementById(`scenario-input-${index}`);
+            const result = document.getElementById(`scenario-result-${index}`);
+            const answerContainer = document.getElementById(`answer-container-${index}`);
+            
+            // Get the correct answer from vocabData
+            const correctFr = vocabData[index].answer.fr;
+            const cleanUserAnswer = cleanInput(input.value);
+            const cleanCorrectAnswer = cleanInput(correctFr);
+
+            // Display the full answer for learning purposes after the check
+            answerContainer.classList.remove('hidden'); 
+            input.disabled = true; // Disable input after one attempt
+
+            if (cleanUserAnswer === cleanCorrectAnswer) {
+                result.textContent = '🎉 Correto! Você acertou na conjugação e no artigo.';
+                result.className = 'mt-2 text-sm font-medium text-green-600';
+            } else {
+                result.textContent = `❌ Incorreto. A resposta correta é: "${correctFr}". Continue praticando!`;
+                result.className = 'mt-2 text-sm font-medium text-red-600';
+            }
+        }
+
+
+        // --- Translation Exercise ---
+        
+        // Function to check a single question
+        function checkSingleTranslation(index) {
+            const item = translationData[index];
+            const input = document.getElementById(`trans-q-${index}`);
+            const result = document.getElementById(`trans-result-${index}`);
+            
+            const userAnswer = cleanInput(input.value);
+            // Extract the correct French sentence only for comparison
+            const correctSentence = item.fr.split('. Pronúncia:')[0].trim();
+            const cleanCorrectAnswer = cleanInput(correctSentence);
+
+            // Disable input after first check for simplicity
+            input.disabled = true;
+
+            if (userAnswer === cleanCorrectAnswer) {
+                result.textContent = '✅ Correto! Boa conjugação e artigos.';
+                result.className = 'mt-1 text-sm font-medium text-green-600';
+            } else {
+                result.textContent = `❌ Incorreto. A resposta correta é: "${item.fr}".`; // Display the full hint with pronunciation
+                result.className = 'mt-1 text-sm font-medium text-red-600';
+            }
+        }
+
+        // Updated function to render the quiz with individual check buttons
+        function renderTranslationQuiz() {
+            const quizContainer = document.getElementById('translation-quiz');
+            quizContainer.innerHTML = ''; // Clear existing content
+            translationData.forEach((item, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'mb-4 p-3 bg-gray-50 rounded-lg';
+                questionDiv.innerHTML = `
+                    <p class="font-semibold text-gray-700">Q${index + 1}. ${item.pt}</p>
+                    <div class="flex flex-col sm:flex-row gap-2 mt-2">
+                        <input type="text" id="trans-q-${index}" data-correct="${item.fr.toLowerCase()}"
+                            class="flex-grow p-2 border border-gray-300 rounded-lg focus:border-[#E91E63] focus:ring focus:ring-pink-200"
+                            placeholder="Escreva a tradução em Francês aqui...">
+                        <button onclick="checkSingleTranslation(${index})" 
+                            class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-xl transition duration-200 hide-on-print flex-shrink-0">
+                            Verificar
+                        </button>
+                    </div>
+                    <p id="trans-result-${index}" class="mt-1 text-sm font-medium"></p>
+                `;
+                quizContainer.appendChild(questionDiv);
+            });
+        }
+
+
+        // --- Matching Exercise ---
+
+        let draggedItem = null;
+
+        function renderMatchingQuiz() {
+            const sourceContainer = document.getElementById('source-words');
+            sourceContainer.innerHTML = '<p class="w-full text-center font-semibold mb-2 text-gray-600">Arraste os substantivos abaixo:</p>';
+            
+            // Collect all nouns for matching, accounting for the new data structure
+            const allMatchingWords = vocabData.map(item => {
+                const data = item.answer || item; // Use 'answer'
+                return { word: data.noun, correctTarget: data.gender };
+            }).filter(item => item.correctTarget === 'un' || item.correctTarget === 'une') // Filter for un/une only
+              .filter((value, index, self) => 
+                   index === self.findIndex((t) => (t.word === value.word)) // Deduplicate
+              );
+              
+            // Use a subset of words for the quiz to keep it manageable
+            const quizWords = allMatchingWords.slice(0, 16); 
+
+            // Shuffle words to make it a fresh quiz every time
+            const shuffledWords = [...quizWords].sort(() => Math.random() - 0.5);
+
+            shuffledWords.forEach(item => {
+                const wordElement = document.createElement('div');
+                wordElement.textContent = item.word.toUpperCase();
+                wordElement.className = 'match-item bg-white p-3 rounded-full shadow-md text-gray-800 font-bold text-sm select-none';
+                wordElement.setAttribute('draggable', true);
+                wordElement.setAttribute('data-word', item.word);
+                wordElement.setAttribute('data-correct-target', item.correctTarget);
+
+                wordElement.addEventListener('dragstart', (e) => {
+                    draggedItem = e.target;
+                    e.dataTransfer.setData('text/plain', item.word);
+                    setTimeout(() => e.target.style.opacity = '0.5', 0);
+                });
+
+                wordElement.addEventListener('dragend', (e) => {
+                    e.target.style.opacity = '1';
+                    draggedItem = null;
+                });
+                sourceContainer.appendChild(wordElement);
+            });
+
+            setupDropTargets();
+        }
+
+        function setupDropTargets() {
+            const targets = ['target-un', 'target-une'];
+
+            targets.forEach(id => {
+                const target = document.getElementById(id);
+                // Clear existing content except the title
+                Array.from(target.children).forEach(child => {
+                    if (!child.classList.contains('font-extrabold')) {
+                        child.remove();
+                    }
+                });
+
+                target.addEventListener('dragover', (e) => {
+                    e.preventDefault(); // Allows drop
+                    target.style.backgroundColor = target.id === 'target-un' ? '#93c5fd' : '#fca5a5'; // Highlight on drag over
+                });
+
+                target.addEventListener('dragleave', (e) => {
+                    target.style.backgroundColor = target.id === 'target-un' ? '#dbeafe' : '#fee2e2'; // Remove highlight
+                });
+
+                target.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    target.style.backgroundColor = target.id === 'target-un' ? '#dbeafe' : '#fee2e2'; // Remove highlight
+                    if (draggedItem) {
+                        // Ensure the drop target is the actual column and not a dropped item inside it
+                        let dropTarget = e.target;
+                        while(dropTarget && dropTarget.id !== 'target-un' && dropTarget.id !== 'target-une') {
+                            dropTarget = dropTarget.parentElement;
+                        }
+                        if (dropTarget) {
+                            dropTarget.appendChild(draggedItem);
+                            draggedItem.style.margin = '0.5rem'; // Add spacing
+                            draggedItem.setAttribute('draggable', false);
+                            draggedItem.style.cursor = 'default';
+                        }
+                    }
+                });
+                
+                // Initial background color setup
+                target.style.backgroundColor = target.id === 'target-un' ? '#dbeafe' : '#fee2e2';
+                target.addEventListener('dragleave', () => target.style.backgroundColor = target.id === 'target-un' ? '#dbeafe' : '#fee2e2');
+                target.addEventListener('drop', () => target.style.backgroundColor = target.id === 'target-un' ? '#dbeafe' : '#fee2e2');
+            });
+        }
+
+        function checkMatching() {
+            const items = document.querySelectorAll('.match-item');
+            items.forEach(item => {
+                const parentId = item.parentElement.id;
+                const correctTarget = `target-${item.getAttribute('data-correct-target')}`;
+
+                item.classList.remove('match-correct', 'match-incorrect');
+                
+                if (parentId === 'source-words') {
+                    // Item still in the source container, ignore for check
+                    return;
+                }
+                
+                if (parentId === correctTarget) {
+                    item.classList.add('match-correct');
+                } else {
+                    item.classList.add('match-incorrect');
+                }
+            });
+        }
+
+        function resetMatching() {
+            const sourceContainer = document.getElementById('source-words');
+            const items = document.querySelectorAll('.match-item');
+            
+            items.forEach(item => {
+                item.classList.remove('match-correct', 'match-incorrect');
+                item.setAttribute('draggable', true);
+                item.style.cursor = 'pointer';
+                item.style.margin = ''; // Remove margin added on drop
+                sourceContainer.appendChild(item); // Move back to source
+            });
+            setupDropTargets(); // Re-apply initial background colors
+        }
+        
+        // Ensure initial rendering happens on load
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            document.addEventListener('DOMContentLoaded', () => {
+                renderVocabulary();
+                renderTranslationQuiz();
+                renderMatchingQuiz();
+            });
+        }
+    </script>
+</body>
+</html>
